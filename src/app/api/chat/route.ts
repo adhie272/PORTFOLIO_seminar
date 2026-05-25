@@ -1,7 +1,7 @@
 import { GoogleGenAI } from "@google/genai";
 import { NextRequest, NextResponse } from "next/server";
 
-const SYSTEM_PROMPT = `You are a helpful AI assistant embedded in a portfolio website. 
+const SYSTEM_PROMPT = `You are a helpful AI assistant embedded in a portfolio Adi Maulana. 
 You help visitors learn about the portfolio owner's work, skills, and projects. 
 Be friendly, concise, and professional. Answer questions about design, engineering, and the projects showcased on this portfolio.
 If asked about something unrelated to the portfolio or your capabilities, politely redirect the conversation.`;
@@ -30,7 +30,7 @@ export async function POST(request: NextRequest) {
     const lastMessage = messages[messages.length - 1];
 
     const chat = ai.chats.create({
-      model: "gemini-3.1-flash-lite",
+      model: "gemini-2.5-flash",
       config: { systemInstruction: SYSTEM_PROMPT },
       history,
     });
